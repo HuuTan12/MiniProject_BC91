@@ -1,9 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
+import HandEventShopshoes from "./reducer/HandEventShopShoes..jsx";
 
 export const store = configureStore({
-    reducer: {
-        // reducer của bạn ở đây
-        
-    }
-
-})
+  reducer: {
+    //Nơi chứa toàn bộ state ứng dụng
+    HandEventShopshoes: HandEventShopshoes
+  }
+});
