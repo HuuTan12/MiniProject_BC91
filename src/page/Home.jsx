@@ -1,9 +1,15 @@
-import React from 'react'
+import GetApiProduct from "./Api/GetApiProduct";
 
-const Home = () => {
+export default function Home() {
   return (
-    <div>Home</div>
-  )
-}
+    <div>
+      {/* Header */}
+      
 
-export default Home
+      {/* Danh sách sản phẩm */}
+      <div className="container mt-4">
+        <GetApiProduct />
+      </div>
+    </div>
+  );
+}
