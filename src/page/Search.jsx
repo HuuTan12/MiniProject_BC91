@@ -4,12 +4,19 @@ import { useSearchParams } from 'react-router-dom';
 import FilterSidebar from './components/FilterSidebar';
 import ProductCard from './components/ProductCard';
 import ProductList from './components/ProductList';
+import lodash from "lodash"
 
 //1. đưa giá trị ng dùng nhập lên thanh url
 //2. lấy url đưa xuống gọi api để state
 //3. render ra giao diện
 
 const Search = () => {
+
+  //lọc giá lodash
+  const handleSort = (type) => {
+  const sorted = lodash.orderBy(arrProduct, ["price"], [type]);
+  setArrayProduct(sorted);
+};
 
   const [arrProduct,setArrayProduct] = useState([
     {
@@ -80,10 +87,11 @@ const Search = () => {
       {/* CONTENT */}
       <div className="container mt-4">
         <div className="row">
-          <FilterSidebar />
+          <FilterSidebar onSort={handleSort}/>
           <ProductList products={arrProduct} />
         </div>
       </div>
+     
 
     </div>
   )

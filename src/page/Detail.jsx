@@ -2,10 +2,13 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { NavLink } from "react-router-dom";
 import useRouting from "./hooks/useRouting";
+import { themGioHang } from "../redux/reducers/BTShopShoes";
+import { useDispatch } from "react-redux";
 const Detail = () => {
   const [activeSize, setActiveSize] = useState(null);
   const [quantity, setQuantity] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
+  const dispatch = useDispatch();
 
   const {params} = useRouting();
   const [product,setProduct] = useState({
@@ -147,7 +150,20 @@ const Detail = () => {
               <button className="btn btn-danger flex-fill rounded-pill py-2">
                 Mua ngay
               </button>
-              <button className="btn btn-outline-primary flex-fill rounded-pill py-2">
+              <button className="btn btn-outline-primary flex-fill rounded-pill py-2"
+              onClick={(e) => {
+                const action = themGioHang({
+                  id: product.id,
+                  name: product.name,
+                  price: product.price,
+                  quantity: quantity,
+                });
+                alert('Thêm vào giỏ hàng thành công');
+                dispatch(action);
+              }
+              }
+              
+              >
                 Thêm vào giỏ
               </button>
               <button className="btn btn-outline-primary flex-fill rounded-pill py-2">
@@ -162,8 +178,8 @@ const Detail = () => {
       <div className="mt-5">
         <h4 className="fw-bold mb-4">Sản phẩm liên quan</h4>
         <div className="row g-4">
-          {product?.relatedProducts?.map((item) => (
-            <div className="col-md-3" key={item.id}>
+          {product?.relatedProducts?.map((item,index) => (
+            <div className="col-md-3" key={item.id} >
               <div className="card shadow border-0 rounded-4 h-100">
                 <img
                   src={item.image}
@@ -177,8 +193,8 @@ const Detail = () => {
                     {item.price.toLocaleString("vi-VN")}₫
                   </p>
                   <NavLink
-                    href={`/detail/${item.id}`}
-                    className="btn btn-outline-success w-100 rounded-pill"
+                    to={`/detail/${item.id}`}
+                    className="btn btn-success w-100 rounded-pill"
                   >
                     Xem chi tiết
                   </NavLink>

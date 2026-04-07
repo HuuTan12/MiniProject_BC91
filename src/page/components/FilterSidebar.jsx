@@ -1,6 +1,8 @@
 import React from "react";
 
-const FilterSidebar = () => {
+const FilterSidebar = ({onSort}) => {
+
+
   return (
     <div className="col-md-3">
       <div className="bg-white p-3 rounded">
@@ -21,7 +23,19 @@ const FilterSidebar = () => {
         <hr />
 
         <p><strong>Giá</strong></p>
-        <input type="range" className="form-range" />
+        <button 
+          className="btn btn-outline-primary w-100 mb-2"
+          onClick={() => onSort("asc")}
+        >
+          Giá thấp → cao
+        </button>
+
+        <button 
+          className="btn btn-outline-danger w-100"
+          onClick={() => onSort("desc")}
+        >
+          Giá cao → thấp
+        </button>
 
         <button className="btn btn-danger w-100 mt-3">
           Áp dụng

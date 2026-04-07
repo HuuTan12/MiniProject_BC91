@@ -9,7 +9,7 @@ const ProductCard = ({ product }) => {
         <div className="card-body">
           <h6 className="card-title">{product.name}</h6>
           <p className="text-danger fw-bold">{product.price}đ</p>
-          <NavLink className="btn btn-outline-danger w-100">
+          <NavLink to={`/detail/${product.id}`} className="btn btn-outline-danger w-100">
             Xem chi tiết
           </NavLink>
         </div>

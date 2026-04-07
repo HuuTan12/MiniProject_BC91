@@ -1,7 +1,11 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const HeaderHome = () => {
+  const { gioHang } = useSelector((state) => state.BTShopShoes);
+  const total = gioHang.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark ">
       <div className="container p-2">
@@ -50,6 +54,9 @@ const HeaderHome = () => {
                 Search
               </NavLink>
             </li>
+            <NavLink to="/profile" className="btn btn-outline-light">
+              Profile
+            </NavLink>
           </ul>
 
           {/* Right side */}
@@ -63,7 +70,7 @@ const HeaderHome = () => {
               }
             >
               <span style={{ fontSize: "20px" }}>
-                🛒 Cart <span className="badge bg-danger">3</span>
+                🛒 Cart <span className="badge bg-danger">{total}</span>
               </span>
             </NavLink>
 
